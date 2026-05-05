@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دليل مشاريع Java - ثلاث تاسكات كاملة</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="top-nav">
+<div class="container">
+<span class="nav-logo">☕ Java Tasks Guide</span>
+<div class="nav-links">
+<a href="#setup">الإعداد</a>
+<a href="#model1">المكتبة</a>
+<a href="#model2">التجارة</a>
+<a href="#model3">السمارت هوم</a>
+<button id="theme-toggle" style="background: var(--glass); border: 1px solid var(--glass-border); color: var(--text-secondary); padding: 4px 12px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600; margin: 0 4px;">☀️ Light</button>
+</div>
+</div>
+</nav>
+
+<section class="hero">
+<div class="container">
+<h1>دليلك الكامل لـ 3 مشاريع Java</h1>
+<p>شرح تفصيلي خطوة بخطوة من الصفر لحد ما تعمل Run - كل سطر كود هيتشرح</p>
+</div>
+</section>
+
+<!-- ============ SETUP ============ -->
+<section id="setup" class="model-section">
+<div class="container">
+<div class="model-header" style="border-right:4px solid var(--green)">
+<div class="model-number" style="background:linear-gradient(135deg,var(--green),#06b6d4)">⚙️</div>
+<div><h2>الخطوة 0: تجهيز بيئة العمل</h2><p>قبل ما نبدأ في أي تاسك</p></div>
+</div>
+
+<div class="step">
+<span class="step-badge badge-concept">تجهيز</span>
+<h3>1. تحميل وتثبيت JDK</h3>
+<p>روح على موقع Oracle أو adoptium.net وحمّل JDK 17 أو أحدث. ثبّته عادي Next > Next > Finish.</p>
+<div class="tip">💡 للتأكد إنه اتثبّت صح، افتح CMD واكتب: <code>java --version</code></div>
+</div>
+
+<div class="step">
+<span class="step-badge badge-concept">تجهيز</span>
+<h3>2. تحميل IDE (بيئة التطوير)</h3>
+<p>حمّل <strong>IntelliJ IDEA Community</strong> (مجاني) من jetbrains.com أو استخدم <strong>VS Code</strong> مع إضافة Java Extension Pack.</p>
+</div>
+
+<div class="step">
+<span class="step-badge badge-run">إنشاء مشروع</span>
+<h3>3. إنشاء مشروع جديد في IntelliJ</h3>
+<ul>
+<li>افتح IntelliJ → اختار <strong>New Project</strong></li>
+<li>اختار <strong>Java</strong> واختار الـ JDK اللي ثبّته</li>
+<li>اكتب اسم المشروع (مثلاً: <strong>JavaTasks</strong>)</li>
+<li>اضغط <strong>Create</strong></li>
+<li>كل تاسك هنعمل فيها ملفات <code>.java</code> جديدة جوه مجلد <code>src</code></li>
+</ul>
+<div class="warn">⚠️ كل ملف Java لازم اسمه يكون نفس اسم الـ class اللي جواه بالظبط!</div>
+</div>
+</div>
+</section>
+
+<!-- ============ MODEL 1 ============ -->
+<section id="model1" class="model-section m1">
+<div class="container">
+<div class="model-header">
+<div class="model-number">1</div>
+<div><h2>Model 1: نظام إدارة المكتبة (Library Management)</h2><p>إدارة الكتب والكتب الإلكترونية باستخدام الوراثة والتغليف</p></div>
+</div>
+
+<!-- STEP 1: Book class -->
+<div class="step">
+<span class="step-badge badge-code">كود</span>
+<h3>الخطوة 1: إنشاء كلاس Book</h3>
+<p>أول حاجة هنعمل الكلاس الأساسي <code>Book</code> بالـ private attributes والـ getters/setters.</p>
+<p>كلك يمين على <code>src</code> → <strong>New</strong> → <strong>Java Class</strong> → اسمه <strong>Book</strong></p>
+
+<div class="code-block">
+<div class="code-header"><span class="code-filename">Book.java</span><button class="copy-btn" onclick="copyCode(this)">نسخ</button></div>
+<pre><span class="kw">public class</span> <span class="type">Book</span> {
+
+    <span class="cmt">// 1) Encapsulation: المتغيرات private - محدش يقدر يوصلهم مباشرة</span>
+    <span class="kw">private</span> <span class="type">String</span> title;
+    <span class="kw">private</span> <span class="type">String</span> author;
+    <span class="kw">private</span> <span class="kw">double</span> price;
+
+    <span class="cmt">// 2) Default Constructor - مش بياخد أي باراميترز</span>
+    <span class="kw">public</span> <span class="fn">Book</span>() {
+        <span class="cmt">// فاضي - هنستخدم setters بعدين عشان نحط القيم</span>
+    }
+
+    <span class="cmt">// 3) Getters - بترجع قيمة المتغير</span>
+    <span class="kw">public</span> <span class="type">String</span> <span class="fn">getTitle</span>() {
+        <span class="kw">return</span> title;
+    }
+
+    <span class="kw">public</span> <span class="type">String</span> <span class="fn">getAuthor</span>() {
+        <span class="kw">return</span> author;
+    }
+
+    <span class="kw">public</span> <span class="kw">double</span> <span class="fn">getPrice</span>() {
+        <span class="kw">return</span> price;
+    }
+
+    <span class="cmt">// 4) Setters - بتغير قيمة المتغير</span>
+    <span class="kw">public void</span> <span class="fn">setTitle</span>(<span class="type">String</span> title) {
+        <span class="kw">this</span>.title = title;
+    }
+
+    <span class="kw">public void</span> <span class="fn">setAuthor</span>(<span class="type">String</span> author) {
+        <span class="kw">this</span>.author = author;
+    }
+
+    <span class="kw">public void</span> <span class="fn">setPrice</span>(<span class="kw">double</span> price) {
+        <span class="kw">this</span>.price = price;
+    }
+
+    <span class="cmt">// 5) method لعرض بيانات الكتاب</span>
+    <span class="kw">public void</span> <span class="fn">displayInfo</span>() {
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Title: "</span> + title);
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Author: "</span> + author);
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Price: "</span> + price);
+    }
+}</pre>
+</div>
+
+<div class="explain">
+<h4>🔍 شرح الكود:</h4>
+<p><strong>private:</strong> معناها إن المتغيرات دي مش ممكن حد يوصلها من بره الكلاس مباشرة. ده اسمه <strong>Encapsulation (التغليف)</strong>.</p>
+<p><strong>Getters:</strong> ميثودز بتبدأ بـ get وبترجّع القيمة - ده الطريقة الآمنة للقراءة.</p>
+<p><strong>Setters:</strong> ميثودز بتبدأ بـ set وبتغيّر القيمة - ده الطريقة الآمنة للكتابة.</p>
+<p><strong>this.title:</strong> الـ this بتفرّق بين الـ attribute بتاع الكلاس والـ parameter بتاع الميثود.</p>
+<p><strong>Default Constructor:</strong> كونستركتور فاضي بدون باراميترز، بيعمل الأوبجكت وبعدين نستخدم الـ setters.</p>
+</div>
+</div>
+
+<!-- STEP 2: EBook class -->
+<div class="step">
+<span class="step-badge badge-code">كود</span>
+<h3>الخطوة 2: إنشاء كلاس EBook (الوراثة)</h3>
+<p>اعمل كلاس جديد اسمه <strong>EBook</strong> بيورث من <strong>Book</strong> وبيضيف خاصية <code>fileSize</code>.</p>
+
+<div class="code-block">
+<div class="code-header"><span class="code-filename">EBook.java</span><button class="copy-btn" onclick="copyCode(this)">نسخ</button></div>
+<pre><span class="cmt">// Inheritance: الـ extends معناها إن EBook بيورث كل حاجة من Book</span>
+<span class="kw">public class</span> <span class="type">EBook</span> <span class="kw">extends</span> <span class="type">Book</span> {
+
+    <span class="cmt">// attribute إضافي خاص بالكتب الإلكترونية</span>
+    <span class="kw">private</span> <span class="kw">double</span> fileSize; <span class="cmt">// بالميجابايت</span>
+
+    <span class="cmt">// Default Constructor</span>
+    <span class="kw">public</span> <span class="fn">EBook</span>() {
+        <span class="kw">super</span>(); <span class="cmt">// بينادي constructor الأب (Book)</span>
+    }
+
+    <span class="cmt">// Getter و Setter للـ fileSize</span>
+    <span class="kw">public</span> <span class="kw">double</span> <span class="fn">getFileSize</span>() {
+        <span class="kw">return</span> fileSize;
+    }
+
+    <span class="kw">public void</span> <span class="fn">setFileSize</span>(<span class="kw">double</span> fileSize) {
+        <span class="kw">this</span>.fileSize = fileSize;
+    }
+
+    <span class="cmt">// Method Overriding: بنعيد كتابة displayInfo عشان نضيف fileSize</span>
+    <span class="ann">@Override</span>
+    <span class="kw">public void</span> <span class="fn">displayInfo</span>() {
+        <span class="kw">super</span>.<span class="fn">displayInfo</span>(); <span class="cmt">// بينفذ displayInfo بتاعت الأب الأول</span>
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"File Size: "</span> + fileSize + <span class="str">" MB"</span>);
+    }
+}</pre>
+</div>
+
+<div class="explain">
+<h4>🔍 شرح الكود:</h4>
+<p><strong>extends Book:</strong> ده الـ Inheritance - الـ EBook ورث كل الـ attributes والـ methods من Book.</p>
+<p><strong>super():</strong> بتنادي الـ constructor بتاع الأب (Book).</p>
+<p><strong>@Override:</strong> بتقول للـ compiler إننا عامدين نعيد كتابة الميثود دي.</p>
+<p><strong>super.displayInfo():</strong> بتنادي النسخة الأصلية من الميثود اللي في الأب الأول، وبعدين نضيف عليها.</p>
+</div>
+</div>
+
+<!-- STEP 3: Main class -->
+<div class="step">
+<span class="step-badge badge-run">تشغيل</span>
+<h3>الخطوة 3: كلاس Main - التشغيل والبحث</h3>
+
+<div class="code-block">
+<div class="code-header"><span class="code-filename">Main.java</span><button class="copy-btn" onclick="copyCode(this)">نسخ</button></div>
+<pre><span class="kw">public class</span> <span class="type">Main</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+
+        <span class="cmt">// === إنشاء الأوبجكتس باستخدام Default Constructor ===</span>
+        <span class="type">Book</span> b1 = <span class="kw">new</span> <span class="type">Book</span>();
+        b1.<span class="fn">setTitle</span>(<span class="str">"Clean Code"</span>);
+        b1.<span class="fn">setAuthor</span>(<span class="str">"Robert Martin"</span>);
+        b1.<span class="fn">setPrice</span>(<span class="num">250.0</span>);
+
+        <span class="type">Book</span> b2 = <span class="kw">new</span> <span class="type">Book</span>();
+        b2.<span class="fn">setTitle</span>(<span class="str">"Java Basics"</span>);
+        b2.<span class="fn">setAuthor</span>(<span class="str">"Ahmed Ali"</span>);
+        b2.<span class="fn">setPrice</span>(<span class="num">180.0</span>);
+
+        <span class="cmt">// EBook - لاحظ إنه بيستخدم setters من Book + الخاص بيه</span>
+        <span class="type">EBook</span> e1 = <span class="kw">new</span> <span class="type">EBook</span>();
+        e1.<span class="fn">setTitle</span>(<span class="str">"Python Guide"</span>);
+        e1.<span class="fn">setAuthor</span>(<span class="str">"Sara Hassan"</span>);
+        e1.<span class="fn">setPrice</span>(<span class="num">320.0</span>);
+        e1.<span class="fn">setFileSize</span>(<span class="num">15.5</span>);
+
+        <span class="cmt">// === Array of Objects: بنخزن Books و EBooks مع بعض ===</span>
+        <span class="type">Book</span>[] library = {b1, b2, e1};
+
+        <span class="cmt">// عرض بيانات كل كتاب</span>
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"=== All Books ==="</span>);
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; library.length; i++) {
+            library[i].<span class="fn">displayInfo</span>();
+            <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"---"</span>);
+        }
+
+        <span class="cmt">// === Search Logic: إيجاد الكتاب الأغلى ===</span>
+        <span class="type">Book</span> mostExpensive = library[<span class="num">0</span>];
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i &lt; library.length; i++) {
+            <span class="kw">if</span> (library[i].<span class="fn">getPrice</span>() > mostExpensive.<span class="fn">getPrice</span>()) {
+                mostExpensive = library[i];
+            }
+        }
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Most Expensive: "</span> + mostExpensive.<span class="fn">getTitle</span>()
+            + <span class="str">" - Price: "</span> + mostExpensive.<span class="fn">getPrice</span>());
+    }
+}</pre>
+</div>
+
+<div class="explain">
+<h4>🔍 شرح الكود:</h4>
+<p><strong>Book[] library:</strong> أراي من نوع Book بتشيل أوبجكتس من Book و EBook (لأن EBook وارث من Book).</p>
+<p><strong>for loop:</strong> بنلف على كل عنصر في الأراي ونعرض بياناته.</p>
+<p><strong>Search Logic:</strong> بنفترض إن أول كتاب هو الأغلى، وبعدين نقارن بباقي الكتب. لو لقينا أغلى، بنحدّث.</p>
+<p><strong>Polymorphism:</strong> لما بننادي <code>displayInfo()</code> على e1، بيشتغل الـ Override بتاع EBook!</p>
+</div>
+
+<div class="tip">💡 <strong>لتشغيل الكود:</strong> كلك يمين على Main.java → Run 'Main.main()' أو اضغط Shift+F10</div>
+</div>
+
+</div>
+</section>
+
+<!-- Part 1 placeholder for models 2 and 3 -->
+<!-- ============ MODEL 2 ============ -->
+<section id="model2" class="model-section m2">
+<div class="container">
+<div class="model-header">
+<div class="model-number">2</div>
+<div><h2>Model 2: نظام التجارة الإلكترونية (E-Commerce)</h2><p>نظام مخزون منتجات بالضرائب والخصومات والمناطق</p></div>
+</div>
+
+<div class="step">
+<span class="step-badge badge-code">كود</span>
+<h3>الخطوة 1: كلاس Product (Abstract)</h3>
+<p>اعمل كلاس جديد اسمه <strong>Product</strong> - ده كلاس <strong>abstract</strong> يعني مينفعش نعمل منه أوبجكت مباشرة.</p>
+<div class="code-block">
+<div class="code-header"><span class="code-filename">Product.java</span><button class="copy-btn" onclick="copyCode(this)">نسخ</button></div>
+<pre><span class="cmt">// abstract class - مينفعش نعمل منها object مباشرة</span>
+<span class="kw">public abstract class</span> <span class="type">Product</span> {
+
+    <span class="kw">private</span> <span class="type">String</span> name;
+    <span class="kw">private</span> <span class="kw">double</span> price;
+
+    <span class="cmt">// final = ثابت مش ممكن يتغير - ضريبة 14%</span>
+    <span class="kw">public static final double</span> TAX_RATE = <span class="num">0.14</span>;
+
+    <span class="kw">public</span> <span class="type">String</span> <span class="fn">getName</span>() { <span class="kw">return</span> name; }
+    <span class="kw">public</span> <span class="kw">double</span> <span class="fn">getPrice</span>() { <span class="kw">return</span> price; }
+
+    <span class="kw">public void</span> <span class="fn">setName</span>(<span class="type">String</span> name) { <span class="kw">this</span>.name = name; }
+
+    <span class="cmt">// Input Validation - منع السعر السالب</span>
+    <span class="kw">public void</span> <span class="fn">setPrice</span>(<span class="kw">double</span> price) {
+        <span class="kw">if</span> (price &lt; <span class="num">0</span>) {
+            <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Error: Price cannot be negative!"</span>);
+        } <span class="kw">else</span> {
+            <span class="kw">this</span>.price = price;
+        }
+    }
+
+    <span class="cmt">// حساب السعر بعد الضريبة</span>
+    <span class="kw">public</span> <span class="kw">double</span> <span class="fn">getPriceWithTax</span>() {
+        <span class="kw">return</span> price + (price * TAX_RATE);
+    }
+
+    <span class="cmt">// abstract method - لازم الكلاس الابن ينفذها</span>
+    <span class="kw">public abstract void</span> <span class="fn">applyDiscount</span>();
+}</pre>
+</div>
+<div class="explain">
+<h4>🔍 شرح الكود:</h4>
+<p><strong>abstract class:</strong> كلاس مينفعش نعمل منه أوبجكت - لازم كلاس تاني يورث منه وينفذ الميثودز الـ abstract.</p>
+<p><strong>final TAX_RATE:</strong> ثابت قيمته 0.14 (14%) مش ممكن يتغير أبداً. الـ static معناها مشتركة بين كل الأوبجكتس.</p>
+<p><strong>setPrice validation:</strong> بنتأكد إن السعر مش سالب قبل ما نقبله - ده الـ Input Validation.</p>
+<p><strong>abstract applyDiscount():</strong> ميثود فاضية - الكلاس الابن هو اللي هينفذها.</p>
+</div>
+</div>
+
+<div class="step">
+<span class="step-badge badge-code">كود</span>
+<h3>الخطوة 2: كلاس Electronics</h3>
+<div class="code-block">
+<div class="code-header"><span class="code-filename">Electronics.java</span><button class="copy-btn" onclick="copyCode(this)">نسخ</button></div>
+<pre><span class="kw">public class</span> <span class="type">Electronics</span> <span class="kw">extends</span> <span class="type">Product</span> {
+
+    <span class="kw">private</span> <span class="type">String</span> brand;
+
+    <span class="kw">public</span> <span class="type">String</span> <span class="fn">getBrand</span>() { <span class="kw">return</span> brand; }
+    <span class="kw">public void</span> <span class="fn">setBrand</span>(<span class="type">String</span> brand) { <span class="kw">this</span>.brand = brand; }
+
+    <span class="cmt">// تنفيذ الميثود الـ abstract - خصم 10%</span>
+    <span class="ann">@Override</span>
+    <span class="kw">public void</span> <span class="fn">applyDiscount</span>() {
+        <span class="kw">double</span> discounted = <span class="fn">getPrice</span>() * <span class="num">0.90</span>;
+        <span class="fn">setPrice</span>(discounted);
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"10% discount applied to "</span> + <span class="fn">getName</span>());
+    }
+}</pre>
+</div>
+<div class="explain">
+<h4>🔍 شرح:</h4>
+<p><strong>extends Product:</strong> وارث كل حاجة من Product + لازم ينفذ applyDiscount().</p>
+<p><strong>applyDiscount():</strong> بتطبق خصم 10% على السعر.</p>
+</div>
+</div>
+
+<div class="step">
+<span class="step-badge badge-run">تشغيل</span>
+<h3>الخطوة 3: كلاس Main مع Switch و Loop</h3>
+<div class="code-block">
+<div class="code-header"><span class="code-filename">Main.java</span><button class="copy-btn" onclick="copyCode(this)">نسخ</button></div>
+<pre><span class="kw">import</span> java.util.Scanner;
+
+<span class="kw">public class</span> <span class="type">Main</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+
+        <span class="cmt">// إنشاء المنتجات</span>
+        <span class="type">Electronics</span> e1 = <span class="kw">new</span> <span class="type">Electronics</span>();
+        e1.<span class="fn">setName</span>(<span class="str">"Laptop"</span>);
+        e1.<span class="fn">setPrice</span>(<span class="num">15000</span>);
+        e1.<span class="fn">setBrand</span>(<span class="str">"Dell"</span>);
+
+        <span class="type">Electronics</span> e2 = <span class="kw">new</span> <span class="type">Electronics</span>();
+        e2.<span class="fn">setName</span>(<span class="str">"Phone"</span>);
+        e2.<span class="fn">setPrice</span>(<span class="num">8000</span>);
+        e2.<span class="fn">setBrand</span>(<span class="str">"Samsung"</span>);
+
+        <span class="type">Electronics</span> e3 = <span class="kw">new</span> <span class="type">Electronics</span>();
+        e3.<span class="fn">setName</span>(<span class="str">"Tablet"</span>);
+        e3.<span class="fn">setPrice</span>(<span class="num">-500</span>); <span class="cmt">// هيطبع Error!</span>
+        e3.<span class="fn">setPrice</span>(<span class="num">5000</span>); <span class="cmt">// السعر الصحيح</span>
+        e3.<span class="fn">setBrand</span>(<span class="str">"Apple"</span>);
+
+        <span class="cmt">// أراي المنتجات</span>
+        <span class="type">Electronics</span>[] products = {e1, e2, e3};
+
+        <span class="cmt">// === for-each loop: حساب التكلفة الكلية ===</span>
+        <span class="kw">double</span> total = <span class="num">0</span>;
+        <span class="kw">for</span> (<span class="type">Electronics</span> p : products) {
+            <span class="type">System</span>.out.<span class="fn">println</span>(p.<span class="fn">getName</span>() + <span class="str">" | Price+Tax: "</span>
+                + p.<span class="fn">getPriceWithTax</span>());
+            total += p.<span class="fn">getPriceWithTax</span>();
+        }
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Total Cost: "</span> + total);
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"TAX_RATE: "</span> + <span class="type">Product</span>.TAX_RATE);
+
+        <span class="cmt">// === Switch Case: مناطق الشحن ===</span>
+        <span class="type">Scanner</span> sc = <span class="kw">new</span> <span class="type">Scanner</span>(<span class="type">System</span>.in);
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Choose zone (A/B/C):"</span>);
+        <span class="type">String</span> zone = sc.<span class="fn">nextLine</span>();
+
+        <span class="kw">switch</span> (zone) {
+            <span class="kw">case</span> <span class="str">"A"</span>:
+                <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Shipping: 50 EGP"</span>);
+                <span class="kw">break</span>;
+            <span class="kw">case</span> <span class="str">"B"</span>:
+                <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Shipping: 100 EGP"</span>);
+                <span class="kw">break</span>;
+            <span class="kw">case</span> <span class="str">"C"</span>:
+                <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Shipping: 150 EGP"</span>);
+                <span class="kw">break</span>;
+            <span class="kw">default</span>:
+                <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Invalid zone!"</span>);
+        }
+    }
+}</pre>
+</div>
+<div class="explain">
+<h4>🔍 شرح الكود:</h4>
+<p><strong>for-each loop:</strong> <code>for (Electronics p : products)</code> بتلف على كل عنصر في الأراي بدون index.</p>
+<p><strong>getPriceWithTax():</strong> بتحسب السعر + الضريبة (14%).</p>
+<p><strong>switch:</strong> بتاخد قيمة zone وتقارنها بالحالات A, B, C - كل حالة ليها سعر شحن مختلف.</p>
+<p><strong>break:</strong> مهم جداً! من غيره هينفذ كل الحالات اللي بعدها.</p>
+</div>
+<div class="tip">💡 <strong>لتشغيل:</strong> Run Main.main() → هيطبع الأسعار وبعدين يسألك عن منطقة الشحن</div>
+</div>
+
+</div>
+</section>
+<!-- ============ MODEL 3 ============ -->
+<section id="model3" class="model-section m3">
+<div class="container">
+<div class="model-header">
+<div class="model-number">3</div>
+<div><h2>Model 3: نظام السمارت هوم (Smart Home)</h2><p>نظام تحكم في الأجهزة الذكية بإدارة الحالة والبطارية</p></div>
+</div>
+
+<div class="step">
+<span class="step-badge badge-code">كود</span>
+<h3>الخطوة 1: كلاس SmartDevice</h3>
+<div class="code-block">
+<div class="code-header"><span class="code-filename">SmartDevice.java</span><button class="copy-btn" onclick="copyCode(this)">نسخ</button></div>
+<pre><span class="kw">public class</span> <span class="type">SmartDevice</span> {
+
+    <span class="kw">private</span> <span class="type">String</span> deviceName;
+    <span class="kw">private</span> <span class="kw">int</span> powerLevel;
+    <span class="kw">private</span> <span class="type">String</span> deviceStatus; <span class="cmt">// "On" or "Off"</span>
+    <span class="kw">private</span> <span class="type">String</span> connection;    <span class="cmt">// "Connected" or "Disconnected"</span>
+    <span class="kw">private</span> <span class="kw">int</span> battery;         <span class="cmt">// نسبة البطارية 0-100</span>
+
+    <span class="cmt">// static variable - مشتركة بين كل الأوبجكتس</span>
+    <span class="kw">private static int</span> totalDevices = <span class="num">0</span>;
+
+    <span class="cmt">// Constructor - بيزود العداد كل ما نعمل جهاز جديد</span>
+    <span class="kw">public</span> <span class="fn">SmartDevice</span>() {
+        <span class="kw">this</span>.deviceStatus = <span class="str">"Off"</span>;
+        <span class="kw">this</span>.connection = <span class="str">"Disconnected"</span>;
+        <span class="kw">this</span>.battery = <span class="num">100</span>;
+        totalDevices++;
+    }
+
+    <span class="cmt">// Getters</span>
+    <span class="kw">public</span> <span class="type">String</span> <span class="fn">getDeviceName</span>() { <span class="kw">return</span> deviceName; }
+    <span class="kw">public</span> <span class="kw">int</span> <span class="fn">getPowerLevel</span>() { <span class="kw">return</span> powerLevel; }
+    <span class="kw">public</span> <span class="type">String</span> <span class="fn">getDeviceStatus</span>() { <span class="kw">return</span> deviceStatus; }
+    <span class="kw">public</span> <span class="type">String</span> <span class="fn">getConnection</span>() { <span class="kw">return</span> connection; }
+    <span class="kw">public</span> <span class="kw">int</span> <span class="fn">getBattery</span>() { <span class="kw">return</span> battery; }
+    <span class="kw">public static int</span> <span class="fn">getTotalDevices</span>() { <span class="kw">return</span> totalDevices; }
+
+    <span class="cmt">// Setters</span>
+    <span class="kw">public void</span> <span class="fn">setDeviceName</span>(<span class="type">String</span> n) { <span class="kw">this</span>.deviceName = n; }
+    <span class="kw">public void</span> <span class="fn">setPowerLevel</span>(<span class="kw">int</span> p) { <span class="kw">this</span>.powerLevel = p; }
+    <span class="kw">public void</span> <span class="fn">setConnection</span>(<span class="type">String</span> c) { <span class="kw">this</span>.connection = c; }
+    <span class="kw">public void</span> <span class="fn">setBattery</span>(<span class="kw">int</span> b) { <span class="kw">this</span>.battery = b; }
+
+    <span class="cmt">// Encapsulation: الطريقة الوحيدة لتغيير الحالة</span>
+    <span class="kw">public void</span> <span class="fn">toggleStatus</span>() {
+        <span class="kw">if</span> (deviceStatus.<span class="fn">equals</span>(<span class="str">"Off"</span>)) {
+            deviceStatus = <span class="str">"On"</span>;
+        } <span class="kw">else</span> {
+            deviceStatus = <span class="str">"Off"</span>;
+        }
+    }
+
+    <span class="cmt">// Logical Operators: && لازم يكون شغال ومتصل</span>
+    <span class="kw">public void</span> <span class="fn">performAction</span>() {
+        <span class="kw">if</span> (deviceStatus.<span class="fn">equals</span>(<span class="str">"On"</span>) && connection.<span class="fn">equals</span>(<span class="str">"Connected"</span>)) {
+            <span class="type">System</span>.out.<span class="fn">println</span>(deviceName + <span class="str">": Action done!"</span>);
+        } <span class="kw">else</span> {
+            <span class="type">System</span>.out.<span class="fn">println</span>(deviceName + <span class="str">": Must be On AND Connected!"</span>);
+        }
+    }
+}</pre>
+</div>
+<div class="explain">
+<h4>🔍 شرح:</h4>
+<p><strong>static totalDevices:</strong> متغير مشترك - كل ما نعمل أوبجكت جديد بيزيد 1. مش مرتبط بأوبجكت معين.</p>
+<p><strong>toggleStatus():</strong> الطريقة الوحيدة لتغيير deviceStatus - ده Encapsulation.</p>
+<p><strong>&&:</strong> عامل منطقي (AND) - الشرطين لازم يكونوا true عشان ينفذ الأكشن.</p>
+</div>
+</div>
+
+<div class="step">
+<span class="step-badge badge-code">كود</span>
+<h3>الخطوة 2: كلاس SmartLight</h3>
+<div class="code-block">
+<div class="code-header"><span class="code-filename">SmartLight.java</span><button class="copy-btn" onclick="copyCode(this)">نسخ</button></div>
+<pre><span class="kw">public class</span> <span class="type">SmartLight</span> <span class="kw">extends</span> <span class="type">SmartDevice</span> {
+
+    <span class="kw">private</span> <span class="type">String</span> color; <span class="cmt">// اللون الإضافي</span>
+
+    <span class="kw">public</span> <span class="type">String</span> <span class="fn">getColor</span>() { <span class="kw">return</span> color; }
+    <span class="kw">public void</span> <span class="fn">setColor</span>(<span class="type">String</span> color) { <span class="kw">this</span>.color = color; }
+
+    <span class="kw">public void</span> <span class="fn">showInfo</span>() {
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Light: "</span> + <span class="fn">getDeviceName</span>()
+            + <span class="str">" | Color: "</span> + color
+            + <span class="str">" | Status: "</span> + <span class="fn">getDeviceStatus</span>()
+            + <span class="str">" | Battery: "</span> + <span class="fn">getBattery</span>() + <span class="str">"%"</span>);
+    }
+}</pre>
+</div>
+</div>
+
+<div class="step">
+<span class="step-badge badge-run">تشغيل</span>
+<h3>الخطوة 3: كلاس Main مع While Loop</h3>
+<div class="code-block">
+<div class="code-header"><span class="code-filename">Main.java</span><button class="copy-btn" onclick="copyCode(this)">نسخ</button></div>
+<pre><span class="kw">public class</span> <span class="type">Main</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+
+        <span class="cmt">// Manual Initialization بالـ Setters</span>
+        <span class="type">SmartLight</span> light1 = <span class="kw">new</span> <span class="type">SmartLight</span>();
+        light1.<span class="fn">setDeviceName</span>(<span class="str">"Living Room Light"</span>);
+        light1.<span class="fn">setPowerLevel</span>(<span class="num">75</span>);
+        light1.<span class="fn">setColor</span>(<span class="str">"Warm White"</span>);
+
+        <span class="type">SmartLight</span> light2 = <span class="kw">new</span> <span class="type">SmartLight</span>();
+        light2.<span class="fn">setDeviceName</span>(<span class="str">"Bedroom Light"</span>);
+        light2.<span class="fn">setPowerLevel</span>(<span class="num">50</span>);
+        light2.<span class="fn">setColor</span>(<span class="str">"Blue"</span>);
+
+        <span class="cmt">// عدد الأجهزة المسجلة (static)</span>
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Total devices: "</span>
+            + <span class="type">SmartDevice</span>.<span class="fn">getTotalDevices</span>());
+
+        <span class="cmt">// تشغيل الجهاز وتوصيله</span>
+        light1.<span class="fn">toggleStatus</span>(); <span class="cmt">// Off -> On</span>
+        light1.<span class="fn">setConnection</span>(<span class="str">"Connected"</span>);
+        light1.<span class="fn">performAction</span>(); <span class="cmt">// هيشتغل ✓</span>
+
+        light2.<span class="fn">performAction</span>(); <span class="cmt">// مش هيشتغل - Off!</span>
+
+        light1.<span class="fn">showInfo</span>();
+
+        <span class="cmt">// === While Loop: محاكاة استهلاك البطارية ===</span>
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"\n--- Battery Drain ---"</span>);
+        light1.<span class="fn">setBattery</span>(<span class="num">30</span>); <span class="cmt">// نبدأ بـ 30%</span>
+        <span class="kw">while</span> (light1.<span class="fn">getBattery</span>() > <span class="num">0</span>) {
+            <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Battery: "</span>
+                + light1.<span class="fn">getBattery</span>() + <span class="str">"%"</span>);
+            light1.<span class="fn">setBattery</span>(light1.<span class="fn">getBattery</span>() - <span class="num">10</span>);
+        }
+        <span class="type">System</span>.out.<span class="fn">println</span>(<span class="str">"Battery depleted! Device off."</span>);
+    }
+}</pre>
+</div>
+<div class="explain">
+<h4>🔍 شرح:</h4>
+<p><strong>SmartDevice.getTotalDevices():</strong> بنستدعيها على الكلاس نفسه مش على أوبجكت - لأنها static.</p>
+<p><strong>toggleStatus():</strong> بتقلب الحالة من Off لـ On والعكس.</p>
+<p><strong>performAction():</strong> بتستخدم && - لازم الجهاز يكون On AND Connected.</p>
+<p><strong>while loop:</strong> بتفضل تنقص البطارية 10% كل مرة لحد ما توصل 0.</p>
+</div>
+<div class="tip">💡 <strong>لتشغيل:</strong> Run Main.main() → هتشوف الأكشنز وتتبع البطارية وهي بتنزل</div>
+</div>
+
+</div>
+</section>
+
+<footer>
+<div class="container">
+<p>☕ Java Tasks Guide - شرح كامل من الصفر لحد الـ Run</p>
+</div>
+</footer>
+
+<script>
+function copyCode(btn) {
+  const pre = btn.closest('.code-block').querySelector('pre');
+  navigator.clipboard.writeText(pre.textContent);
+  btn.textContent = '✓ تم النسخ';
+  setTimeout(() => btn.textContent = 'نسخ', 2000);
+}
+
+// Theme Toggle
+const themeToggle = document.getElementById('theme-toggle');
+themeToggle.addEventListener('click', () => {
+  const currentTheme = document.documentElement.getAttribute('data-theme');
+  if (currentTheme === 'light') {
+    document.documentElement.removeAttribute('data-theme');
+    themeToggle.textContent = '☀️ Light';
+  } else {
+    document.documentElement.setAttribute('data-theme', 'light');
+    themeToggle.textContent = '🌙 Dark';
+  }
+});
+</script>
+</body>
+</html>
