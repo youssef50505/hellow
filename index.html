@@ -46,18 +46,18 @@
 <div class="step">
 <span class="step-badge badge-concept">تجهيز</span>
 <h3>2. تحميل IDE (بيئة التطوير)</h3>
-<p>حمّل<strong>IntelliJ IDEA Community</strong> (مجاني) من jetbrains.com أو استخدم<strong>VS Code</strong> مع إضافة Java Extension Pack.</p>
+<p>حمّل <strong>IntelliJ IDEA Community</strong> (مجاني) من jetbrains.com أو استخدم <strong>VS Code</strong> مع إضافة Java Extension Pack.</p>
 </div>
 
 <div class="step">
 <span class="step-badge badge-run">إنشاء مشروع</span>
 <h3>3. إنشاء مشروع جديد في IntelliJ</h3>
 <ul>
-<li>افتح IntelliJ → اختار<strong>New Project</strong></li>
-<li>اختار<strong>Java</strong> واختار الـ JDK اللي ثبّته</li>
+<li>افتح IntelliJ → اختار <strong>New Project</strong></li>
+<li>اختار <strong>Java</strong> واختار الـ JDK اللي ثبّته</li>
 <li>اكتب اسم المشروع (مثلاً:<strong>JavaTasks</strong>)</li>
-<li>اضغط<strong>Create</strong></li>
-<li>كل تاسك هنعمل فيها ملفات<code>.java</code> جديدة جوه مجلد<code>src</code></li>
+<li>اضغط <strong>Create</strong></li>
+<li>كل تاسك هنعمل فيها ملفات <code>.java</code> جديدة جوه مجلد <code>src</code></li>
 </ul>
 <div class="warn"> كل ملف Java لازم اسمه يكون نفس اسم الـ class اللي جواه بالظبط!</div>
 </div>
@@ -76,8 +76,8 @@
 <div class="step">
 <span class="step-badge badge-code">كود</span>
 <h3>الخطوة 1: إنشاء كلاس Book</h3>
-<p>أول حاجة هنعمل الكلاس الأساسي<code>Book</code> بالـ private attributes والـ getters/setters.</p>
-<p>كلك يمين على<code>src</code> →<strong>New</strong> →<strong>Java Class</strong> → اسمه<strong>Book</strong></p>
+<p>أول حاجة هنعمل الكلاس الأساسي <code>Book</code> بالـ private attributes والـ getters/setters.</p>
+<p>كلك يمين على <code>src</code> →<strong>New</strong> →<strong>Java Class</strong> → اسمه <strong>Book</strong></p>
 
 <div class="code-block">
 <div class="code-header"><span class="code-filename">Book.java</span><button class="copy-btn" onclick="copyCode(this)">نسخ</button></div>
@@ -130,7 +130,7 @@
 
 <div class="explain">
 <h4> شرح الكود:</h4>
-<p><strong>private:</strong> معناها إن المتغيرات دي مش ممكن حد يوصلها من بره الكلاس مباشرة. ده اسمه<strong>Encapsulation (التغليف)</strong>.</p>
+<p><strong>private:</strong> معناها إن المتغيرات دي مش ممكن حد يوصلها من بره الكلاس مباشرة. ده اسمه <strong>Encapsulation (التغليف)</strong>.</p>
 <p><strong>Getters:</strong> ميثودز بتبدأ بـ get وبترجّع القيمة - ده الطريقة الآمنة للقراءة.</p>
 <p><strong>Setters:</strong> ميثودز بتبدأ بـ set وبتغيّر القيمة - ده الطريقة الآمنة للكتابة.</p>
 <p><strong>this.title:</strong> الـ this بتفرّق بين الـ attribute بتاع الكلاس والـ parameter بتاع الميثود.</p>
@@ -142,7 +142,7 @@
 <div class="step">
 <span class="step-badge badge-code">كود</span>
 <h3>الخطوة 2: إنشاء كلاس EBook (الوراثة)</h3>
-<p>اعمل كلاس جديد اسمه<strong>EBook</strong> بيورث من<strong>Book</strong> وبيضيف خاصية<code>fileSize</code>.</p>
+<p>اعمل كلاس جديد اسمه <strong>EBook</strong> بيورث من <strong>Book</strong> وبيضيف خاصية <code>fileSize</code>.</p>
 
 <div class="code-block">
 <div class="code-header"><span class="code-filename">EBook.java</span><button class="copy-btn" onclick="copyCode(this)">نسخ</button></div>
@@ -240,7 +240,7 @@
 <p><strong>Book[] library:</strong> أراي من نوع Book بتشيل أوبجكتس من Book و EBook (لأن EBook وارث من Book).</p>
 <p><strong>for loop:</strong> بنلف على كل عنصر في الأراي ونعرض بياناته.</p>
 <p><strong>Search Logic:</strong> بنفترض إن أول كتاب هو الأغلى، وبعدين نقارن بباقي الكتب. لو لقينا أغلى، بنحدّث.</p>
-<p><strong>Polymorphism:</strong> لما بننادي<code>displayInfo()</code> على e1، بيشتغل الـ Override بتاع EBook!</p>
+<p><strong>Polymorphism:</strong> لما بننادي <code>displayInfo()</code> على e1، بيشتغل الـ Override بتاع EBook!</p>
 </div>
 
 <div class="tip"><strong>لتشغيل الكود:</strong> كلك يمين على Main.java → Run 'Main.main()' أو اضغط Shift+F10</div>
@@ -261,7 +261,7 @@
 <div class="step">
 <span class="step-badge badge-code">كود</span>
 <h3>الخطوة 1: كلاس Product (Abstract)</h3>
-<p>اعمل كلاس جديد اسمه<strong>Product</strong> - ده كلاس<strong>abstract</strong> يعني مينفعش نعمل منه أوبجكت مباشرة.</p>
+<p>اعمل كلاس جديد اسمه <strong>Product</strong> - ده كلاس <strong>abstract</strong> يعني مينفعش نعمل منه أوبجكت مباشرة.</p>
 <div class="code-block">
 <div class="code-header"><span class="code-filename">Product.java</span><button class="copy-btn" onclick="copyCode(this)">نسخ</button></div>
 <pre><span class="cmt">// abstract class - مينفعش نعمل منها object مباشرة</span>
