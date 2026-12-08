@@ -29,4 +29,4 @@ python -m http.server
 - `index.html` - الدليل كامل.
 - `style.css` - التنسيق والوضع الفاتح والغامق.
 
-مترخّص MIT، شوف `LICENSE`.
+مترخّص MIT، © 2026 Youssef Hassan. شوف `LICENSE`.
